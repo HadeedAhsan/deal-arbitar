@@ -122,7 +122,7 @@ export function CaseInboxView({
               Evidence to fair decisions
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4B5A6C]">
-              Impartial discount dispute review pairing linked receipts, deterministic PKR rule checks, and explicit human approval.
+              Review discount disputes with linked receipts, clear offer checks, and human approval.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">

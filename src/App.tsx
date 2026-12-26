@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BillRecord,
   CaseDetailResponse,
@@ -17,6 +17,7 @@ import {
   fetchEvidenceVault,
   investigateCase,
   resetDemoData,
+  resetCaseData,
   runAutomatedTests,
   submitHumanReview,
 } from './api.ts';
@@ -41,6 +42,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [caseDetail, setCaseDetail] = useState<CaseDetailResponse | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const detailRequest = useRef(0);
+  const selectedCaseRef = useRef<string | null>(null);
 
   // Action states
   const [investigating, setInvestigating] = useState(false);
@@ -96,17 +99,18 @@ export default function App() {
   }, []);
 
   const loadDetail = useCallback(async (caseId: string) => {
+    const request = ++detailRequest.current;
     setDetailLoading(true);
     setErrorBanner(null);
     try {
       const data = await fetchCaseDetail(caseId);
-      setCaseDetail(data);
+      if (request === detailRequest.current) setCaseDetail(data);
     } catch (err) {
-      setErrorBanner(
-        err instanceof Error ? err.message : `Unable to load case ${caseId}.`
-      );
+      if (request === detailRequest.current) {
+        setErrorBanner(err instanceof Error ? err.message : `Unable to load case ${caseId}.`);
+      }
     } finally {
-      setDetailLoading(false);
+      if (request === detailRequest.current) setDetailLoading(false);
     }
   }, []);
 
@@ -153,24 +157,24 @@ export default function App() {
     if (selectedCaseId) {
       loadDetail(selectedCaseId);
     } else {
+      ++detailRequest.current;
       setCaseDetail(null);
+      setDetailLoading(false);
     }
   }, [selectedCaseId, loadDetail]);
 
   useEffect(() => {
-    if (activeTab === 'tests' && testResults.length === 0 && !testsRunning) {
+    if (activeTab === 'tests' && testResults.length === 0) {
       loadTests();
     }
-    if (activeTab === 'evidence' && vault.offers.length === 0 && !vaultLoading) {
+    if (activeTab === 'evidence' && vault.offers.length === 0) {
       loadVault();
     }
   }, [
     activeTab,
     testResults.length,
-    testsRunning,
     loadTests,
     vault.offers.length,
-    vaultLoading,
     loadVault,
   ]);
 
@@ -186,12 +190,20 @@ export default function App() {
   }, [allCases, statusFilter, searchQuery]);
 
   function openCase(caseId: string) {
+    selectedCaseRef.current = caseId;
+    ++detailRequest.current;
+    setCaseDetail(null);
+    setDetailLoading(true);
     setSelectedCaseId(caseId);
     setActiveTab('inbox');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function backToInbox() {
+    selectedCaseRef.current = null;
+    ++detailRequest.current;
+    setCaseDetail(null);
+    setDetailLoading(false);
     setSelectedCaseId(null);
     setActiveTab('inbox');
   }
@@ -201,7 +213,7 @@ export default function App() {
     setErrorBanner(null);
     try {
       const res = await investigateCase(caseId);
-      setCaseDetail(res.detail);
+      if (selectedCaseRef.current === caseId) setCaseDetail(res.detail);
       setRuntime(res.runtime);
       await loadAllCases();
       showToast(
@@ -236,7 +248,7 @@ export default function App() {
     setErrorBanner(null);
     try {
       const res = await addCaseEvidence(caseId, payload);
-      setCaseDetail(res.detail);
+      if (selectedCaseRef.current === caseId) setCaseDetail(res.detail);
       setRuntime(res.runtime);
       await loadAllCases();
       showToast(
@@ -267,7 +279,7 @@ export default function App() {
     setErrorBanner(null);
     try {
       const res = await submitHumanReview(caseId, payload);
-      setCaseDetail(res.detail);
+      if (selectedCaseRef.current === caseId) setCaseDetail(res.detail);
       await loadAllCases();
       showToast(`Human review saved (${res.review.action.replace('_', ' ')}).`);
     } finally {
@@ -284,6 +296,7 @@ export default function App() {
       setRuntime(res.runtime);
       setStatusFilter('all');
       setSearchQuery('');
+      selectedCaseRef.current = null;
       setSelectedCaseId(null);
       setActiveTab('inbox');
       showToast('Demo data reset to initial state.');
@@ -298,14 +311,15 @@ export default function App() {
 
   async function handleResetWalkthrough() {
     if (!selectedCaseId) return;
+    const caseId = selectedCaseId;
     setResettingWalkthrough(true);
     setErrorBanner(null);
     try {
-      const res = await resetDemoData();
+      const res = await resetCaseData(caseId);
       setAllCases(res.cases);
       setRuntime(res.runtime);
-      await loadDetail(selectedCaseId);
-      showToast(`Walkthrough for ${selectedCaseId} reset to initial evidence.`);
+      if (selectedCaseRef.current === caseId) setCaseDetail(res.detail);
+      showToast(`Walkthrough for ${caseId} reset to initial evidence.`);
     } catch (err) {
       setErrorBanner(
         err instanceof Error ? err.message : 'Unable to reset walkthrough.'
@@ -325,6 +339,7 @@ export default function App() {
       onSelectTab={(tab) => {
         setActiveTab(tab);
         if (tab !== 'inbox') {
+          selectedCaseRef.current = null;
           setSelectedCaseId(null);
         }
       }}

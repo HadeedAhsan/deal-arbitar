@@ -159,6 +159,14 @@ class DisputeStore {
     return this.cases.get(caseId) ?? null;
   }
 
+  public resetCase(caseId: string): boolean {
+    if (!this.cases.has(caseId)) return false;
+    const initial = new DisputeStore().getCaseRaw(caseId);
+    if (!initial) return false;
+    this.cases.set(caseId, deepClone(initial));
+    return true;
+  }
+
   public listCases(statusFilter?: string, search?: string): CaseListItem[] {
     const q = (search ?? '').trim().toLowerCase();
     const items: CaseListItem[] = [];
@@ -184,7 +192,7 @@ class DisputeStore {
       }
 
       const latest = c.recommendations[c.recommendations.length - 1] ?? null;
-      const previous = c.recommendations.length >= 2 ? c.recommendations[0] : null;
+      const previous = c.recommendations.length >= 2 ? c.recommendations[c.recommendations.length - 2] : null;
       const hasReversal = Boolean(previous && latest && previous.verdict !== latest.verdict);
 
       items.push({
@@ -232,11 +240,20 @@ class DisputeStore {
     const historicalCases = this.getHistoricalCases(dispute.merchantId, dispute.offerId);
 
     let beforeAfterComparison: CaseDetailResponse['beforeAfterComparison'] = null;
-    if (dispute.recommendations.length >= 2) {
-      const previous = dispute.recommendations[0];
-      const current = dispute.recommendations[dispute.recommendations.length - 1];
+    const current = dispute.recommendations[dispute.recommendations.length - 1];
+    // Compare against the most recent revision with different evidence.
+    // Re-running the same investigation should preserve the meaningful comparison.
+    const previous = current && dispute.recommendations
+      .slice(0, -1)
+      .reverse()
+      .find((rec) =>
+        rec.evidenceSnapshotIds.length !== current.evidenceSnapshotIds.length ||
+        rec.evidenceSnapshotIds.some((id) => !current.evidenceSnapshotIds.includes(id))
+      );
+    if (previous && current) {
       const prevEvIds = new Set(previous.evidenceSnapshotIds);
-      const newlyAddedEvidence = dispute.evidence.filter((e) => !prevEvIds.has(e.id));
+      const currentEvIds = new Set(current.evidenceSnapshotIds);
+      const newlyAddedEvidence = dispute.evidence.filter((e) => currentEvIds.has(e.id) && !prevEvIds.has(e.id));
 
       const changedRuleChecks: NonNullable<CaseDetailResponse['beforeAfterComparison']>['changedRuleChecks'] = [];
       for (const afterCheck of current.ruleChecks) {

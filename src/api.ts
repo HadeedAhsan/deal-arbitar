@@ -116,3 +116,11 @@ export async function resetDemoData(): Promise<{
 }> {
   return requestJson('/api/demo/reset', { method: 'POST' });
 }
+
+export async function resetCaseData(caseId: string): Promise<{
+  detail: CaseDetailResponse;
+  cases: CaseListItem[];
+  runtime: RuntimeStatus;
+}> {
+  return requestJson(`/api/cases/${encodeURIComponent(caseId)}/reset`, { method: 'POST' });
+}

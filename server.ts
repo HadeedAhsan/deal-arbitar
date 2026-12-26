@@ -367,6 +367,15 @@ app.post('/api/demo/reset', (_req: Request, res: Response) => {
   });
 });
 
+app.post('/api/cases/:id/reset', (req: Request, res: Response) => {
+  const id = String(req.params.id || '').trim();
+  if (!store.resetCase(id)) {
+    res.status(404).json({ error: `Case ${id} not found.` });
+    return;
+  }
+  res.json({ detail: store.getCaseDetail(id), cases: store.listCases(), runtime: getRuntimeStatus() });
+});
+
 // Unknown API routes return clean JSON 404
 app.use('/api/*', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
