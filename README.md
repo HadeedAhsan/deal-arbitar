@@ -4,6 +4,32 @@
 
 Deal Arbitar is an evidence-driven AI agent for discount disputes. Built for **BuildSprint 2026, Category 3 — AI Agents for Trust and Support**, it checks offer terms against fictional purchase records, explains its recommendation, and revises it when new evidence arrives. A human reviewer makes the final decision.
 
+## Screenshots
+
+These screenshots show the local deterministic demo. Live Gemini runs are identified separately in the application.
+
+### 1. Case inbox
+
+![Case inbox with status summaries and C101 walkthrough](docs/screenshots/01-case-inbox.png)
+
+### 2. Initial review
+
+![C101 conditional recommendation with missing purchase date](docs/screenshots/02-initial-review.png)
+
+### 3. Decision reversal
+
+![C101 changes from conditional Rs 750 to ineligible Rs 0](docs/screenshots/03-decision-reversal.png)
+
+### 4. Investigation timeline and human review
+
+![Investigation tools and human review controls](docs/screenshots/04-investigation-timeline.png)
+
+### 5. Test suite
+
+![Test suite showing 13 passing scenarios](docs/screenshots/05-test-suite.png)
+
+For repeatable captures, see the [screenshot guide](docs/screenshot-guide.md).
+
 ## Judge walkthrough
 
 1. Open **Case Inbox** and select **Explore C101 walkthrough**.
@@ -66,3 +92,7 @@ The demo store is in memory. State can reset when an instance restarts and can d
 ## Credits
 
 Built during BuildSprint 2026 with Google AI Studio, Gemini, React, Vite, Express and Lucide. All example disputes and records are fictional.
+
+## License
+
+Released under the [MIT License](LICENSE).
