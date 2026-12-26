@@ -28,8 +28,6 @@ These screenshots show the local deterministic demo. Live Gemini runs are identi
 
 ![Test suite showing 13 passing scenarios](docs/screenshots/05-test-suite.png)
 
-For repeatable captures, see the [screenshot guide](docs/screenshot-guide.md).
-
 ## Judge walkthrough
 
 1. Open **Case Inbox** and select **Explore C101 walkthrough**.
