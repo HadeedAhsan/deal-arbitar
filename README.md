@@ -74,6 +74,27 @@ npm run build
 
 The exported project passed **14/14 automated checks**, TypeScript checks and the production build. Tests cover the C101 reversal, valid and expired offers, minimum spend, exclusions, missing and conflicting evidence, high-value escalation, caps and merchant mismatch.
 
+### Test scenario results
+
+All checks below passed in the local test run. No failures were observed.
+
+| Test | Observed result | Status |
+|---|---|---|
+| T01 · Missing purchase date | Conditional | Pass |
+| T02 · Sunday receipt | Ineligible, Rs 0 | Pass |
+| T03 · Valid offer | Eligible, Rs 800 | Pass |
+| T04 · Expired offer | Ineligible, Rs 0 | Pass |
+| T05 · Below minimum | Ineligible, Rs 0 | Pass |
+| T06 · Excluded gift card | Ineligible, Rs 0 | Pass |
+| T07 · Missing bill | Needs evidence | Pass |
+| T08 · Conflicting totals | Escalate | Pass |
+| T09 · High-value dispute | Escalate, Rs 13,600 potential | Pass |
+| T10 · Discount cap | Eligible, Rs 1,200 | Pass |
+| T11 · Partial exclusion | Eligible, Rs 450 | Pass |
+| T12 · Merchant mismatch | Ineligible, Rs 0 | Pass |
+| T13 · Tuesday receipt | Eligible, Rs 600 | Pass |
+| C101 walkthrough | Conditional Rs 750 → ineligible Rs 0; prior evidence retained | Pass |
+
 ## Google Cloud
 
 The production server listens on the `PORT` environment variable and serves the built interface. The Dockerfile builds the app for Cloud Run. Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` (default `global`) and `GEMINI_MODEL` (default `gemini-3.5-flash`) for the server-side Gemini integration.
