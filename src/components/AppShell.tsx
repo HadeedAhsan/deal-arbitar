@@ -60,6 +60,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen bg-[#F7F6F1] text-[#0B1829]">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       {/* Desktop Left Navigation Rail */}
       <aside
         aria-label="Workspace navigation"
@@ -70,7 +71,7 @@ export function AppShell({
             <ScaleMark className="h-[19px] w-[19px]" />
           </span>
           <div className="min-w-0 leading-tight">
-            <span className="block font-['Plus_Jakarta_Sans'] text-[15px] font-bold tracking-tight text-[#0B1829]">
+            <span className="block font-display text-[15px] font-bold tracking-tight text-[#0B1829]">
               Deal Arbitar
             </span>
             <span className="block text-[10.5px] font-medium text-[#667384]">
@@ -157,7 +158,7 @@ export function AppShell({
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1829] text-[#E6F3F0]">
                   <ScaleMark className="h-4 w-4" />
                 </span>
-                <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B1829]">
+                <span className="font-display text-sm font-bold text-[#0B1829]">
                   Deal Arbitar
                 </span>
               </div>
@@ -317,7 +318,7 @@ export function AppShell({
         </header>
 
         {/* Main Scrollable Viewport */}
-        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {children}
         </main>
       </div>

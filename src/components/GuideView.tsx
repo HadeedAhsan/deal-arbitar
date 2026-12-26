@@ -19,7 +19,7 @@ export function GuideView({
         <p className="text-xs font-semibold text-[#0A625C]">
           BuildSprint 2026 · Category 3
         </p>
-        <h1 className="mt-1 font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#0F1D2E]">
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#0F1D2E]">
           Deal Arbitar — Fair offers. Clear decisions.
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#526072]">
@@ -46,7 +46,7 @@ export function GuideView({
       </div>
 
       <section className="rounded-xl border border-[#E4E4DE] bg-white p-6">
-        <h2 className="font-['Plus_Jakarta_Sans'] text-base font-semibold text-[#0F1D2E]">
+        <h2 className="font-display text-base font-semibold text-[#0F1D2E]">
           2–3 minute walkthrough
         </h2>
         <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -89,7 +89,7 @@ export function GuideView({
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="rounded-xl border border-[#E4E4DE] bg-white p-6">
-          <h2 className="flex items-center gap-2 font-['Plus_Jakarta_Sans'] text-base font-semibold text-[#0F1D2E]">
+          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#0F1D2E]">
             <ShieldCheck className="h-4 w-4 text-[#0D7A72]" aria-hidden="true" />
             Observable agent tools
           </h2>
@@ -114,7 +114,7 @@ export function GuideView({
         </section>
 
         <section className="rounded-xl border border-[#E4E4DE] bg-white p-6">
-          <h2 className="flex items-center gap-2 font-['Plus_Jakarta_Sans'] text-base font-semibold text-[#0F1D2E]">
+          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#0F1D2E]">
             <Cloud className="h-4 w-4 text-[#0D7A72]" aria-hidden="true" />
             Runtime status
           </h2>

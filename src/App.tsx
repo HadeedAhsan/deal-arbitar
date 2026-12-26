@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BillRecord,
   CaseDetailResponse,
@@ -22,11 +22,12 @@ import {
   submitHumanReview,
 } from './api.ts';
 import { ActiveTab, AppShell } from './components/AppShell.tsx';
-import { CaseDetailView } from './components/CaseDetailView.tsx';
 import { CaseInboxView } from './components/CaseInboxView.tsx';
-import { EvidenceVaultView } from './components/EvidenceVaultView.tsx';
-import { GuideView } from './components/GuideView.tsx';
-import { TestSuiteView } from './components/TestSuiteView.tsx';
+
+const CaseDetailView = lazy(() => import('./components/CaseDetailView.tsx').then(m => ({ default: m.CaseDetailView })));
+const EvidenceVaultView = lazy(() => import('./components/EvidenceVaultView.tsx').then(m => ({ default: m.EvidenceVaultView })));
+const GuideView = lazy(() => import('./components/GuideView.tsx').then(m => ({ default: m.GuideView })));
+const TestSuiteView = lazy(() => import('./components/TestSuiteView.tsx').then(m => ({ default: m.TestSuiteView })));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('inbox');
@@ -385,6 +386,7 @@ export default function App() {
         />
       )}
 
+      <Suspense fallback={<p role="status" className="da-panel p-5 text-sm text-[#4B5A6C]">Loading workspace…</p>}>
       {activeTab === 'inbox' && selectedCaseId && (
         <CaseDetailView
           detail={caseDetail}
@@ -432,6 +434,7 @@ export default function App() {
           onOpenTests={() => setActiveTab('tests')}
         />
       )}
+      </Suspense>
     </AppShell>
   );
 }

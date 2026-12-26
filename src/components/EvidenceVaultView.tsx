@@ -66,7 +66,7 @@ export function EvidenceVaultView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#0F1D2E]">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F1D2E]">
           Evidence Vault
         </h1>
         <p className="mt-1 text-sm text-[#526072]">

@@ -130,7 +130,7 @@ export function AddEvidenceModal({
           <div>
             <h2
               id="add-evidence-title"
-              className="flex items-center gap-2 font-['Plus_Jakarta_Sans'] text-base font-semibold text-[#0F1D2E]"
+              className="flex items-center gap-2 font-display text-base font-semibold text-[#0F1D2E]"
             >
               <FilePlus2 className="h-4 w-4 text-[#0D7A72]" aria-hidden="true" />
               Add evidence to {dispute.id}

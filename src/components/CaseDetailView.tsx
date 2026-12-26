@@ -109,7 +109,7 @@ export function CaseDetailView({
   if (!detail) {
     return (
       <div className="da-panel p-12 text-center">
-        <h2 className="font-['Plus_Jakarta_Sans'] text-lg font-semibold text-[#0B1829]">
+        <h2 className="font-display text-lg font-semibold text-[#0B1829]">
           Case not found
         </h2>
         <p className="mt-1 text-sm text-[#4B5A6C]">
@@ -273,7 +273,7 @@ export function CaseDetailView({
               {statusMeta.label}
             </span>
           </div>
-          <h1 className="mt-1 font-['Plus_Jakarta_Sans'] text-xl font-bold tracking-tight text-[#0B1829] sm:text-2xl">
+          <h1 className="mt-1 font-display text-xl font-bold tracking-tight text-[#0B1829] sm:text-2xl">
             {dispute.title}
           </h1>
         </div>
@@ -370,7 +370,7 @@ export function CaseDetailView({
                 </span>
               </div>
 
-              <h2 className="font-['Plus_Jakarta_Sans'] text-lg font-bold leading-snug text-white sm:text-xl">
+              <h2 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
                 {latestRec.headline}
               </h2>
 
@@ -413,7 +413,7 @@ export function CaseDetailView({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B1829]">
+              <h2 className="font-display text-sm font-bold text-[#0B1829]">
                 Decision updated after new evidence
               </h2>
               <p className="mt-0.5 text-xs text-[#4B5A6C]">
@@ -949,7 +949,7 @@ export function CaseDetailView({
         <div className="space-y-5 xl:sticky xl:top-[80px]">
           {latestRec && (
             <section className="da-panel p-5">
-              <h2 className="font-['Plus_Jakarta_Sans'] text-sm font-semibold text-[#0B1829]">
+              <h2 className="font-display text-sm font-semibold text-[#0B1829]">
                 Decision details
               </h2>
 
@@ -1018,7 +1018,7 @@ export function CaseDetailView({
           {/* Human Review Controls */}
           <section className="da-panel p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 font-['Plus_Jakarta_Sans'] text-sm font-semibold text-[#0B1829]">
+              <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-[#0B1829]">
                 <UserCheck className="h-4 w-4 text-[#0A6E67]" aria-hidden="true" />
                 Human review
               </h2>

@@ -29,7 +29,7 @@ export function TestSuiteView({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#0F1D2E]">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F1D2E]">
             Test Suite
           </h1>
           <p className="mt-1 text-sm text-[#526072]">

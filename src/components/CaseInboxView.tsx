@@ -118,7 +118,7 @@ export function CaseInboxView({
             <p className="text-[11px] font-semibold tracking-[0.06em] text-[#0A6E67] uppercase">
               Deal Arbitar · BuildSprint 2026
             </p>
-            <h1 className="mt-1.5 font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#0B1829] sm:text-[28px] sm:leading-[1.15] [text-wrap:balance]">
+            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B1829] sm:text-[28px] sm:leading-[1.15] [text-wrap:balance]">
               Evidence to fair decisions
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4B5A6C]">
@@ -297,7 +297,7 @@ export function CaseInboxView({
             <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E3DA] bg-[#FBFAF7] text-[#667384]">
               <FileSearch className="h-5 w-5" aria-hidden="true" />
             </span>
-            <p className="mt-3 font-['Plus_Jakarta_Sans'] text-base font-semibold text-[#0B1829]">
+            <p className="mt-3 font-display text-base font-semibold text-[#0B1829]">
               No matching cases
             </p>
             <p className="mt-1 text-sm text-[#4B5A6C]">
