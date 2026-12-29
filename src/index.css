@@ -56,6 +56,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+.da-hero {
+  background-color: #102438;
+  background-image:
+    radial-gradient(ellipse at 85% 15%, #20584f 0%, transparent 44%),
+    linear-gradient(115deg, #102438 0%, #152e41 65%, #17483f 100%);
+}
+
+.da-hero-art {
+  background-color: #e1f1e9;
+  background-image:
+    linear-gradient(#b8d9ca55 1px, transparent 1px),
+    linear-gradient(90deg, #b8d9ca55 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.da-metric {
+  position: relative;
+  overflow: hidden;
+}
+
+.da-metric::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #0a6e67;
+  opacity: 0.55;
+}
+
+.da-metric[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+.da-metric:hover {
+  box-shadow: 0 4px 14px #10243814;
+}
+
 button:not(:disabled), a[href] {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }

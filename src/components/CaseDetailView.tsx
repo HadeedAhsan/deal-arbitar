@@ -151,7 +151,7 @@ export function CaseDetailView({
     },
     {
       num: 3,
-      label: 'Compare decision',
+              label: 'Compare findings',
       done: Boolean(beforeAfterComparison),
       current: hasAddedNewEvidence && !hasReview,
     },
@@ -379,7 +379,7 @@ export function CaseDetailView({
               </p>
 
               <p className="pt-0.5 text-xs text-[#A5B8CE]">
-                <strong className="font-semibold text-white">Next action:</strong>{' '}
+                <strong className="font-semibold text-white">Recommended next step:</strong>{' '}
                 {dispute.status === 'resolved'
                   ? 'Final human decision recorded in audit log.'
                   : verdictMeta.nextAction}
@@ -414,10 +414,10 @@ export function CaseDetailView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-sm font-bold text-[#0B1829]">
-                Decision updated after new evidence
+                New evidence changed the decision
               </h2>
               <p className="mt-0.5 text-xs text-[#4B5A6C]">
-                Prior evidence preserved. Comparing Revision #{beforeAfterComparison.previous.revision} against Revision #{beforeAfterComparison.current.revision}.
+                Compare revision #{beforeAfterComparison.previous.revision} with #{beforeAfterComparison.current.revision}. Earlier evidence remains on record.
               </p>
             </div>
             {beforeAfterComparison.verdictChanged && (
@@ -950,7 +950,7 @@ export function CaseDetailView({
           {latestRec && (
             <section className="da-panel p-5">
               <h2 className="font-display text-sm font-semibold text-[#0B1829]">
-                Decision details
+                Reasoning &amp; citations
               </h2>
 
               <div className="mt-3 space-y-3 text-xs">
@@ -1025,7 +1025,7 @@ export function CaseDetailView({
               <span className="text-[11px] text-[#667384]">Required</span>
             </div>
             <p className="mt-1 text-xs text-[#4B5A6C]">
-              Explicit reviewer approval is required before recording a final decision.
+              Review the evidence, then record your decision and rationale.
             </p>
 
             <div className="mt-4 space-y-3">

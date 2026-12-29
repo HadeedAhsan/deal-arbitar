@@ -30,10 +30,10 @@ export function TestSuiteView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F1D2E]">
-            Test Suite
+            Scenario test suite
           </h1>
           <p className="mt-1 text-sm text-[#526072]">
-            Repeatable evaluation suite covering 13 fictional scenarios without mutating live inbox cases.
+            Check 13 fictional scenarios against expected outcomes. Test runs leave the dispute queue unchanged.
           </p>
         </div>
         <button

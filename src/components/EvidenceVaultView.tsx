@@ -70,7 +70,7 @@ export function EvidenceVaultView({
           Evidence Vault
         </h1>
         <p className="mt-1 text-sm text-[#526072]">
-          Browse the linked fictional datasets queried by Deal Arbitar tools. Bill B106 is intentionally missing.
+          Explore the fictional offers, receipts, and past decisions behind each recommendation. Bill B106 is deliberately missing to test incomplete evidence.
         </p>
       </div>
 

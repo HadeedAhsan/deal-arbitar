@@ -54,9 +54,7 @@ export function CaseInboxView({
   const [sortDir, setSortDir] = useState<SortDir>('asc');
 
   const metrics = useMemo(() => {
-    const open = allCases.filter(
-      (c) => c.status === 'pending_review' || c.status === 'conditional'
-    ).length;
+    const open = allCases.filter((c) => c.status === 'pending_review').length;
     const needsEvidence = allCases.filter((c) => c.status === 'needs_evidence').length;
     const escalated = allCases.filter((c) => c.status === 'escalated').length;
     const resolved = allCases.filter((c) => c.status === 'resolved').length;
@@ -111,27 +109,28 @@ export function CaseInboxView({
       {/* Compact Editorial Hero Banner */}
       <section
         aria-label="Deal Arbitar walkthrough overview"
-        className="overflow-hidden rounded-xl border border-[#E5E3DA] bg-white shadow-[0_1px_2px_rgba(11,24,41,0.03)]"
+        className="da-hero overflow-hidden rounded-2xl border border-[#243b50] shadow-[0_8px_24px_rgba(11,24,41,0.10)]"
       >
-        <div className="grid grid-cols-1 items-center gap-4 px-5 py-5 md:grid-cols-[1.35fr_0.95fr] md:px-7 md:py-5">
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold tracking-[0.06em] text-[#0A6E67] uppercase">
-              Deal Arbitar · BuildSprint 2026
+        <div className="relative grid grid-cols-1 items-center gap-6 px-6 py-7 sm:grid-cols-[1.35fr_0.8fr] sm:px-8 sm:py-8">
+          <div className="relative min-w-0">
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#A9E6D8] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7DE1C8]" aria-hidden="true" />
+              Deal Arbitar · Dispute workspace
             </p>
-            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B1829] sm:text-[28px] sm:leading-[1.15] [text-wrap:balance]">
-              Evidence to fair decisions
+            <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-white sm:text-[36px] sm:leading-[1.12] [text-wrap:balance]">
+              Clear decisions, grounded in evidence.
             </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4B5A6C]">
-              Review discount disputes with linked receipts, clear offer checks, and human approval.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D1DFE8] sm:text-[15px]">
+              Bring receipts and offer terms together, see why a recommendation changed, and leave the final call to a reviewer.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onOpenCase('C101')}
-                className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0A6E67] px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-[#085852]"
+                className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#9BE5D1] px-4 py-2 text-sm font-semibold text-[#0B1829] transition-colors hover:bg-[#B9F1E2]"
               >
-                Explore C101 walkthrough
+                Walk through C101
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
@@ -142,7 +141,7 @@ export function CaseInboxView({
                   const el = document.getElementById('case-inbox-table');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg border border-[#D8D5CB] bg-[#FBFAF7] px-3.5 py-2 text-xs font-semibold text-[#0B1829] transition-colors hover:bg-[#F1EFE9]"
+                className="inline-flex min-h-[42px] items-center whitespace-nowrap rounded-lg border border-[#52677a] bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/15"
               >
                 Browse {allCases.length} cases
               </button>
@@ -150,9 +149,9 @@ export function CaseInboxView({
           </div>
 
           {/* Bespoke SVG Illustration */}
-          <div className="flex items-center justify-center rounded-lg border border-[#ECEAE2] bg-[#F8FAF9] px-3 py-2">
-            <ArbitarIllustration className="hidden h-[138px] w-full max-w-[300px] md:block" />
-            <ArbitarIllustration compact className="h-[76px] w-[112px] md:hidden" />
+          <div className="da-hero-art relative hidden flex-col items-center justify-center rounded-xl border border-[#A7CFC3] px-4 py-3 sm:flex">
+            <ArbitarIllustration className="h-[140px] w-full max-w-[300px]" />
+            <span className="mt-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#27534C] uppercase">Receipt · Terms · Review</span>
           </div>
         </div>
 
@@ -180,7 +179,7 @@ export function CaseInboxView({
             onClick={() => onOpenCase('C101')}
             className="self-start whitespace-nowrap font-semibold text-[#0A6E67] hover:underline sm:self-auto"
           >
-            See live C101 reversal →
+            Review the C101 decision →
           </button>
         </div>
       </section>
@@ -190,7 +189,7 @@ export function CaseInboxView({
         <MetricCard
           label="Open"
           value={metrics.open}
-          hint="Pending & conditional"
+          hint="Awaiting review"
           icon={FolderOpen}
           active={statusFilter === 'pending_review'}
           onClick={() =>
@@ -200,7 +199,7 @@ export function CaseInboxView({
         <MetricCard
           label="Needs evidence"
           value={metrics.needsEvidence}
-          hint="Missing bill or receipt"
+          hint="More proof needed"
           icon={FileSearch}
           active={statusFilter === 'needs_evidence'}
           onClick={() =>
@@ -210,7 +209,7 @@ export function CaseInboxView({
         <MetricCard
           label="Escalated"
           value={metrics.escalated}
-          hint="Conflict or high value"
+          hint="Needs senior review"
           icon={AlertTriangle}
           tone="amber"
           active={statusFilter === 'escalated'}
@@ -221,7 +220,7 @@ export function CaseInboxView({
         <MetricCard
           label="Resolved"
           value={metrics.resolved}
-          hint="Human decision logged"
+          hint="Decision recorded"
           icon={CheckCircle2}
           tone="teal"
           active={statusFilter === 'resolved'}
@@ -236,6 +235,10 @@ export function CaseInboxView({
         id="case-inbox-table"
         className="overflow-hidden rounded-xl border border-[#E5E3DA] bg-white shadow-[0_1px_2px_rgba(11,24,41,0.03)]"
       >
+        <div className="border-b border-[#EFECE3] px-4 pt-4 sm:px-5">
+          <h2 className="font-display text-lg font-bold tracking-tight text-[#0B1829]">Dispute queue</h2>
+          <p className="mt-0.5 text-xs text-[#4B5A6C]">Filter cases by status or search for a merchant, issue, or case ID.</p>
+        </div>
         <div className="flex flex-col gap-3 border-b border-[#EFECE3] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             className="flex flex-wrap items-center gap-1.5"
@@ -371,6 +374,7 @@ export function CaseInboxView({
                         tabIndex={0}
                         onClick={() => onOpenCase(item.id)}
                         onKeyDown={(e) => {
+                          if (e.target !== e.currentTarget) return;
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             onOpenCase(item.id);
@@ -432,7 +436,7 @@ export function CaseInboxView({
                               }}
                               className="inline-flex items-center gap-1 rounded-lg bg-[#0A6E67] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#085852]"
                             >
-                              Try walkthrough
+                              Open walkthrough
                             </button>
                           ) : (
                             <button
@@ -443,7 +447,7 @@ export function CaseInboxView({
                               }}
                               className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#085852] transition-colors hover:bg-[#E6F3F0]"
                             >
-                              Review
+                              Review case
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
                           )}
@@ -536,7 +540,8 @@ function MetricCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+      aria-pressed={active}
+      className={`da-metric group flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
         active
           ? 'border-[#0A6E67] bg-[#E6F3F0] shadow-xs'
           : 'border-[#E5E3DA] bg-white hover:border-[#CFCCC0] hover:shadow-[0_2px_6px_rgba(11,24,41,0.04)]'

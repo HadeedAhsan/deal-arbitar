@@ -23,7 +23,7 @@ export function GuideView({
           Deal Arbitar — Fair offers. Clear decisions.
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#526072]">
-          An impartial dispute-resolution agent built on observable tool calls, deterministic PKR rule checks, immutable evidence history, and mandatory human approval.
+          Follow a discount dispute from the first receipt to a reviewer’s decision. Each recommendation cites its evidence, shows the offer checks, and preserves earlier findings.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
